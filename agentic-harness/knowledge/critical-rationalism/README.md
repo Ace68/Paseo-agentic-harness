@@ -1,0 +1,2 @@
+# Critical rationalism knowledge
+Suggested primary readings: Karl Popper, *The Logic of Scientific Discovery* and *Conjectures and Refutations*. Add authorized references with edition and page numbers. Distinguish empirical claims from normative decisions; consider auxiliary hypotheses and measurement errors. The application to architecture is a methodological adaptation, not a claim that architecture is experimental science.

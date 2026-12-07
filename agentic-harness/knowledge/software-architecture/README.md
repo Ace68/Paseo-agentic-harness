@@ -1,0 +1,2 @@
+# Software architecture knowledge
+Use project ADRs, quality attribute requirements, architecture diagrams, code and measured operational behavior as primary evidence. Add licensed references on architectural trade-offs, evolutionary architecture and DDD. Suggested authors: Eric Evans, Len Bass, Paul Clements, Rick Kazman, Neal Ford and Rebecca Parsons. Record title, edition, chapter, provenance and access rights in the source register. Do not treat patterns as mandates.
