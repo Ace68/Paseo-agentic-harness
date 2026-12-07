@@ -72,7 +72,7 @@ flowchart LR
 flowchart TD
  M[Mother: project-agnostic orchestration] --> S[Reusable specialist profiles and skills]
  S --> B[BrewUp ERP]
- S --> N[NuMes]
+ S --> N[Other software projects]
  B --> BG[Project Constitution / Specs / ADRs / Fitness functions]
  N --> NG[Project Constitution / Specs / ADRs / Fitness functions]
 ```
@@ -105,8 +105,42 @@ flowchart TD
 5. Make the harness and relevant project governance accessible to all agents. A separate repository is not automatically visible from a project worktree. Pass the actual harness root path and verify access. Add authorized theoretical sources to the knowledge register.
 6. Run [operational readiness](workflows/operational-readiness.md), then the [architectural committee](workflows/architectural-committee.md). Use the evaluation sheets to record results.
 
-## Example: NuMes
-Evaluate the decision to use one service per device type (not individual device), with adapters exposing common monitoring state. Architect examines ownership, cohesion and contracts; Residuality Expert explores environmental change, such as hybrid devices and changing production processes; Challenger tests whether devices of the same type can really share a service under differing isolation and consistency requirements. Mother reconciles evidence and presents unresolved decisions. This is a hypothetical exercise, not a completed repository analysis.
+## Example: BrewUp ERP
+
+[BrewUp ERP](https://github.com/BrewUp/BrewUpErp) is the open-source reference project for experimenting with this harness.
+
+### Architectural question
+
+Under what conditions should a brewery ERP evolve from a modular monolith toward independently deployed services, while preserving domain boundaries, business invariants and reliable event-driven communication?
+
+Use the checked-out repository and its actual documentation as the baseline. Verify the current implementation rather than assuming that a proposed architectural pattern is already in place.
+
+| Agent | Investigation |
+|---|---|
+| Software Architect | Evaluate bounded contexts, module ownership, consistency boundaries, deployment alternatives and the operational trade-offs of service extraction. |
+| Residuality Theory Expert | Explore stressors such as supplier disruption, sudden demand changes, brewery acquisitions and unavailable external systems; investigate resulting residues and candidate architectural transformations. |
+| Architecture Challenger | Challenge claims about independent deployment, reduced coupling and event-driven autonomy; identify counterexamples and propose measurable falsification experiments. |
+| Mother | Coordinate independent investigations, synthesize evidence and disagreements, and present recommendations for human evaluation. |
+
+```mermaid
+flowchart TD
+ B[BrewUp ERP repository] --> M[Mother: shared baseline]
+ M --> A[Architect: modularity and trade-offs]
+ M --> R[Residuality Expert: stressors and residues]
+ M --> C[Challenger: claims and counterexamples]
+ A --> S[Mother: evidence and synthesis]
+ R --> S
+ C --> S
+ S --> H[Human decision]
+```
+
+### Try it in Paseo
+
+Open the BrewUp ERP workspace, select Mother and submit:
+
+> Organize an independent architectural committee to evaluate the conditions under which BrewUp ERP should retain its modular monolith or extract independently deployed services. Use the actual repository as evidence. Delegate to Software Architect, Residuality Theory Expert and Architecture Challenger. Keep their initial analyses independent. Distinguish facts, assumptions and hypotheses, preserve disagreements, and propose validation experiments. Do not modify the repository. Present the synthesis for human evaluation.
+
+This is a proposed experiment, not a completed repository analysis or a claim about its current implementation.
 
 ## Limitations
 This is a portable Markdown design, not an executable Paseo plugin, native import package, or enforcement mechanism. Prompts cannot guarantee read-only behavior, isolation or independence. Provider capabilities, menus and skill discovery differ; validate them on your installation. No live Paseo integration tests have been run. Reference directories contain guidance rather than copyrighted books or papers. The residuality method needs validation against authoritative sources. Mermaid diagrams render in GitHub and compatible viewers.
