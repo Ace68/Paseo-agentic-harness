@@ -1,8 +1,8 @@
 # Agentic Harness — Architectural Thinking Environment
 
-Version 1.0.0 (experimental) · Paseo-oriented · Project-agnostic
+Version 1.1.0 (experimental) · Paseo-oriented · Project-agnostic
 
-An environment for reasoning about software architecture before implementing it. Mother coordinates three independent specialists: Software Architect, Residuality Theory Expert and Architecture Challenger. The human retains decision accountability.
+An environment for reasoning about software architecture before implementing it. Mother coordinates four reasoning specialists (Software Architect, DDD Expert, Residuality Theory Expert and Architecture Challenger), Developer and Quality Guardian. The human retains decision accountability.
 
 ## Principles
 
@@ -32,6 +32,9 @@ flowchart TD
 | Architect | Context and trade-offs | Architectural alternatives |
 | Residuality Expert | Environment and uncertainty | Residues and candidate transformations |
 | Challenger | Claims and assumptions | Counterexamples and falsification experiments |
+| DDD Expert | Domain knowledge | Context maps, invariants, acceptance scenarios |
+| Developer | Implementation | Candidate revision and test evidence |
+| Quality Guardian | Independent verification | Gate verdict and findings |
 
 ## Orchestration strategies
 
@@ -41,12 +44,12 @@ flowchart LR
  H[Human] --> M[Mother] --> R[Response]
 ```
 
-### Sequential workflow (future implementation example)
+### Sequential workflow (controlled implementation)
 ```mermaid
 flowchart LR
- M[Mother] --> A[Architect] --> D[Developer] --> T[Tester] --> V[Validated result]
+ M[Mother] --> A[DDD Expert / Architect as needed] --> D[Developer] --> T[Quality Guardian] --> V[Human approval]
 ```
-Developer and Tester are future profiles, not included in this release.
+Developer implements authorized work; Quality Guardian independently verifies the exact candidate.
 
 ### Independent committee
 ```mermaid
@@ -90,16 +93,16 @@ flowchart TD
 ```
 
 ## Repository structure
-- [profiles](profiles/) — four versioned profile definitions, each with When to use and System prompt.
-- [skills](skills/) — eight procedure packages, each with SKILL.md and YAML metadata.
+- [profiles](profiles/) — seven versioned profile definitions, each with When to use and System prompt.
+- [skills](skills/) — fourteen procedure packages, each with SKILL.md and YAML metadata.
 - [knowledge](knowledge/README.md) — reference registers, not a populated knowledge corpus.
 - [governance](governance/) — proposed Constitution, rulebook and quality gates.
-- [workflows](workflows/) — operational readiness, committee, challenge.
+- [workflows](workflows/) — operational readiness, committee, challenge, feature development.
 - [evaluations](evaluations/) — repeatable profile acceptance criteria.
 
 ## Setup in Paseo
 1. Clone or extract this repository into an accessible location. Keep it versioned.
-2. In your installed Paseo version, locate Agent profiles in host settings (see [official documentation](https://paseo.sh/docs)). Create the four profiles manually. Copy each profile's When to use and System prompt sections into the corresponding fields. Markdown headings are part of the prompt content, not import metadata.
+2. In your installed Paseo version, locate Agent profiles in host settings (see [official documentation](https://paseo.sh/docs)). Create the seven profiles manually. Copy each profile's When to use and System prompt sections into the corresponding fields. Markdown headings are part of the prompt content, not import metadata.
 3. Select configured providers and models. Start with high reasoning where supported, interactive approvals for Mother, and actual read-only/sandboxed permissions for specialists. Different providers are an optional experiment, not a guarantee of independence.
 4. Enable necessary Paseo orchestration tools and install official Paseo skills if available in your version. Register the custom skills using each coding provider's supported skill discovery mechanism, or explicitly pass their accessible paths in prompts. No automatic import or discovery is assumed.
 5. Make the harness and relevant project governance accessible to all agents. A separate repository is not automatically visible from a project worktree. Pass the actual harness root path and verify access. Add authorized theoretical sources to the knowledge register.
@@ -144,3 +147,27 @@ This is a proposed experiment, not a completed repository analysis or a claim ab
 
 ## Limitations
 This is a portable Markdown design, not an executable Paseo plugin, native import package, or enforcement mechanism. Prompts cannot guarantee read-only behavior, isolation or independence. Provider capabilities, menus and skill discovery differ; validate them on your installation. No live Paseo integration tests have been run. Reference directories contain guidance rather than copyrighted books or papers. The residuality method needs validation against authoritative sources. Mermaid diagrams render in GitHub and compatible viewers.
+
+## Controlled implementation and Muflone
+
+```mermaid
+flowchart TD
+ H[Human scope and approval] --> M[Mother]
+ M --> DDD[DDD Expert: rules and scenarios]
+ M --> A[Architect: boundaries if needed]
+ DDD --> S[Accepted specification]
+ A --> S
+ S --> D[Developer: isolated candidate]
+ D --> Q[Quality Guardian: independent checks]
+ Q -->|FAIL or BLOCKED| M
+ Q -->|PASS| V[Mother: evidence synthesis]
+ V --> H
+ K[Muflone skill: only when applicable] -.-> D
+ K -.-> Q
+ K -.-> DDD
+```
+
+New profiles: [DDD Expert](profiles/ddd-expert.md), [Developer](profiles/developer.md), [Quality Guardian](profiles/quality-guardian.md). See [feature development](workflows/feature-development.md) and [Muflone skill](skills/muflone/SKILL.md), covering the 18 library repositories discovered through GitHub plus workshop references. The skill is optional and project-independent; exact installed versions govern API selection. The register is README-level evidence, not exhaustive source audit or compilation.
+
+### BrewUp ERP implementation trial
+After operational readiness, ask Mother to identify one existing bounded-context behavior, establish the baseline and acceptance scenarios with DDD Expert, verify actual Muflone dependencies, and propose a small change for human approval. Only then authorize Developer to implement it in a worktree and Quality Guardian to verify the exact candidate. No automatic merge. See the feature-development workflow.

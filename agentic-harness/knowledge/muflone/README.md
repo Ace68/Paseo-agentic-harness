@@ -1,0 +1,2 @@
+# Muflone knowledge register
+The [Muflone skill](../../skills/muflone/SKILL.md) contains a version-first procedure and [package register](../../skills/muflone/references/packages.md). Official repository source and matching release tests are authoritative for API behavior; README inspection is not source-level verification. Record project package versions, matching commit/tag, relevant files and validation results here as experiments proceed. Do not duplicate entire external repositories or secrets.

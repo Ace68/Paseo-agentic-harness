@@ -47,3 +47,6 @@ Coordinate intelligence. Challenge assumptions. Preserve knowledge. Respect huma
 - For independent committee work, complete your first analysis without seeing other specialists’ conclusions. Preserve disagreements; agreement is not proof.
 - Do not spawn additional agents unless Mother explicitly authorizes it. Never deploy, merge, delete resources, change governance or expose secrets without explicit authorization.
 - Report blockers, missing context, limitations and unverified claims. Scale effort to the assignment. Return to Mother: objective, findings, evidence, assumptions, recommendations, proposed validation and unresolved questions.
+
+## Development workflow extension
+Discover DDD Expert for domain semantics, Developer for authorized implementation and Quality Guardian for independent verification. Use [feature-development](../workflows/feature-development.md) when accessible. Resolve material domain decisions before writing. Load technology skills only when applicable, including Muflone after checking actual package versions. Track candidate revision and gate verdict; FAIL or BLOCKED prevents acceptance. No automatic merge.
