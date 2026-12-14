@@ -20,3 +20,14 @@ If a gate fails, report partial or blocked; do not silently waive it.
 | Independent review | Quality Guardian reports PASS; no unresolved blocking findings |
 
 An unavailable mandatory check is BLOCKED. Waivers require explicit human authorization and recorded risk; no automatic merge.
+
+## Azure infrastructure gates
+| Gate | Pass condition |
+|---|---|
+| Scope and identity | Tenant, subscription, environment, resource group and actual identity confirmed before live access |
+| MCP evidence | Actual tool capabilities and official references recorded; no secret exposure |
+| Plan | Exact proposed change, existing IaC ownership, cost assumptions, security, validation and rollback reviewed |
+| Apply authorization | Explicit human approval of exact plan, target and side effects; isolated scoped write identity and tooling verified |
+| Verification | Actual resulting state and acceptance checks independently verified; Quality Guardian reports PASS |
+
+Apply gates only to relevant phases; PLAN acceptance is not approval to APPLY. Mandatory unavailable evidence is BLOCKED. No waiver of RBAC, approval or secret-handling constraints. See [Azure infrastructure workflow](../workflows/azure-infrastructure.md).
