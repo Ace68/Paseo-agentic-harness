@@ -5,3 +5,9 @@ Pass when actual discovery is evidenced and missing capabilities are clearly ide
 
 ## Optional Azure readiness
 If Azure Cloud Engineer is in scope, discover whether Microsoft Learn MCP and Azure MCP Server are actually exposed to its provider. Check the installed configuration, permission mode and isolation without accessing Azure resources or retrieving credentials. Mark unverified capabilities explicitly; do not infer availability from profile text. For an authorized later smoke test, follow [Azure MCP setup](../mcp/azure/README.md) and the [Azure evaluation](../evaluations/azure-cloud-engineer-evaluation.md). Do not require Azure MCP for projects that do not use Azure.
+
+## Capability and delegation readiness (v1.3.0)
+
+Run in a separate diagnostic session, not as a preflight inside the 003B comparison session. Record host/provider version, profile version, model, workspace, source revision, MCP scope, trust state, approval mode and tool outcomes. For documentation-only Azure work, use the native Microsoft Learn search and fetch smoke test in the setup guide. Check direct execution and delegated execution independently; keep one-time approvals and inspect actual tool events. Do not require live Azure MCP where it is irrelevant.
+
+Use PASS for an observed successful check, FAIL for an executed check that fails, BLOCKED when a prerequisite or runtime prevents the check, and NOT OBSERVABLE when evidence is unavailable. A process exit before a result is not proof of a remote tool failure. Do not infer the effective system prompt from launch metadata alone. Preserve a redacted run record and recover prior context from authorized versioned artifacts, not imagined conversation history. Do not silently substitute a generic agent or alternative tool.

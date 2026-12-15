@@ -1,12 +1,35 @@
 # Agentic Harness — Architectural Thinking Environment
 
-Version 1.2.0 (experimental) · Paseo-oriented · Project-agnostic
+Version 1.3.0 (experimental candidate; 003B pending) · Paseo-oriented · Project-agnostic
 
 An environment for reasoning about software architecture before implementing it. Mother coordinates four reasoning specialists (Software Architect, DDD Expert, Residuality Theory Expert and Architecture Challenger), Developer, Quality Guardian and Azure Cloud Engineer. The human retains decision accountability.
 
 ## Principles
 
 **Mother is responsible for the process, not necessarily for the solution.** Agreement is not proof; meaningful disagreement is knowledge. Profiles define responsibilities, skills define repeatable methods, knowledge supplies references, governance establishes constraints and workflows coordinate execution. MCP servers provide capabilities, not authorization.
+
+## v1.3.0 — Competency-driven orchestration (experimental candidate)
+
+The only active profile changed for the next controlled experiment is Mother. The new [Mother profile](agentic-harness/profiles/mother.md) is based on the actual installed prompt supplied by the experiment owner, not the shorter v1.2.0 repository definition. It adds a mandatory discovery gate for significant tasks, a technology-neutral competency match, a recorded strategy and an evidence-based reason for direct execution. Simple tasks may still be handled directly. Skills, MCP discovery and generic repository-search subagents do not substitute for agent-profile discovery. Specialist delegation is preferred where it adds material value, not required for every question.
+
+```mermaid
+flowchart TD
+ T[Task] --> G{{Significant task?}}
+ G -->|No| D[Direct execution]
+ G -->|Yes| C[Identify required competencies]
+ C --> P[Discover actual profiles]
+ P --> E[Evaluate competencies and choose strategy]
+ E -->|Justified direct execution| D
+ E -->|Specialist adds value| S[Delegate scoped work]
+ E -->|Discovery unavailable| B[Report blocker or authorized fallback]
+ D --> R[Result and evidence]
+ S --> R
+ B --> R
+```
+
+**Configuration does not imply capability readiness. Capabilities do not imply authority.** Workspace trust, provider configuration, actual native tool invocation, one-time approval, runtime reliability and observability are separate concerns. Persistent, authorized evidence artifacts support context recovery; a successful run does not establish reliability across sessions. A recorded launch prompt does not prove the provider's effective instructions.
+
+The [experiment register](agentic-harness/experiments/README.md) documents Experiments 001–003A, including failed and blocked runs, the original prompt snapshot and the planned 003B comparison. The new routing prompt is **not yet validated**. Keep the other profiles, provider/model, source revision, permissions and MCP configuration constant for 003B; do not run a discovery rehearsal in the same session before the original request. A named delegation alone does not establish specialist value.
 
 ## Architecture
 
@@ -113,9 +136,11 @@ flowchart TD
 - [evaluations](agentic-harness/evaluations/) — repeatable profile acceptance criteria.
 - [mcp](agentic-harness/mcp/) — optional provider-native MCP configuration examples; see [Azure MCP setup](agentic-harness/mcp/azure/README.md).
 
+- [experiments](agentic-harness/experiments/README.md) — reported evidence, negative results, baselines and next acceptance test.
+
 ## Setup in Paseo
 1. Clone or extract this repository into an accessible location. The harness root is the `agentic-harness/` directory. Keep it versioned.
-2. In your installed Paseo version, locate Agent profiles in host settings (see [official documentation](https://paseo.sh/docs)). Create the eight profiles manually (Azure Cloud Engineer is optional for non-Azure projects). Copy each profile's When to use and System prompt sections into the corresponding fields. Markdown headings are part of the prompt content, not import metadata. Update Mother when adopting the Azure extension.
+2. In your installed Paseo version, locate Agent profiles in host settings (see [official documentation](https://paseo.sh/docs)). Create the eight profiles manually (Azure Cloud Engineer is optional for non-Azure projects). Copy each profile's When to use and System prompt sections into the corresponding fields. Markdown headings are part of the prompt content, not import metadata. For v1.3.0, update Mother only; copy the full content after its System prompt heading without paraphrasing. Keep the other installed specialist profiles unchanged for the controlled trial.
 3. Select configured providers and models. Start with high reasoning where supported, interactive approvals for Mother, and actual read-only/sandboxed permissions for specialists. Different providers are an optional experiment, not a guarantee of independence.
 4. Enable necessary Paseo orchestration tools and install official Paseo skills if available in your version. Register the custom skills using each coding provider's supported skill discovery mechanism, or explicitly pass their accessible paths in prompts. No automatic import or discovery is assumed.
 5. For Azure projects, register Microsoft Learn MCP and optionally Azure MCP Server with the underlying provider; follow [Azure MCP setup](agentic-harness/mcp/azure/README.md). Start with read-only Azure MCP and a scoped Reader identity. Profile text does not register tools or isolate credentials. Do not overwrite existing provider configurations.
@@ -194,6 +219,40 @@ The [Azure Cloud Engineer](agentic-harness/profiles/azure-cloud-engineer.md) tra
 
 See the [provider configuration and smoke tests](agentic-harness/mcp/azure/README.md), including [Claude Code JSON](agentic-harness/mcp/azure/mcp.claude.readonly.json) and [Codex TOML](agentic-harness/mcp/azure/mcp.codex.readonly.toml) examples. Merge configurations into the actual provider settings on the Paseo host. Pin reviewed package versions before sustained use. Never commit credentials.
 
+### Register Microsoft MCP servers (quick start)
+
+Run these commands **on the Paseo daemon host**, under the OS account and provider configuration used by Azure Cloud Engineer. Choose one provider; inspect existing registrations first and do not add duplicates. Microsoft Learn MCP is a public HTTP documentation server; Azure MCP Server is a local stdio server for Azure operations. The latter is optional for documentation-only tasks.
+
+**GitHub Copilot CLI** (user scope recommended for Microsoft Learn):
+
+```powershell
+copilot
+```
+
+In the interactive session use `/mcp add` to register `microsoft-learn` (HTTP, `https://learn.microsoft.com/api/mcp`). Alternatively merge the [Learn-only JSON example](agentic-harness/mcp/azure/mcp.copilot.learn.json) into `~/.copilot/mcp-config.json`. For optional live Azure inspection, see the [read-only Azure configuration](agentic-harness/mcp/azure/mcp.copilot.readonly.json); use a scoped identity and an isolated configuration where appropriate. From the actual Paseo worktree verify `copilot mcp list` and `copilot mcp get microsoft-learn`, then start a fresh agent. For project registration, use `.mcp.json` or `.github/mcp.json` and verify folder trust; do not duplicate definitions or enable Allow All. The [detailed setup](agentic-harness/mcp/azure/README.md) includes troubleshooting and native readiness tests.
+
+**Codex** (user configuration):
+
+```powershell
+codex mcp list
+codex mcp add microsoft-learn --url https://learn.microsoft.com/api/mcp
+codex mcp add azure-mcp -- npx -y @azure/mcp@latest server start --read-only
+codex mcp list
+```
+
+**Claude Code** (user scope, convenient across workspaces on the same host):
+
+```powershell
+claude mcp list
+claude mcp add --scope user --transport http microsoft-learn https://learn.microsoft.com/api/mcp
+claude mcp add --scope user --transport stdio azure-mcp -- npx -y @azure/mcp@latest server start --read-only
+claude mcp list
+```
+
+For Claude project scope, use `--scope project` from the target project instead, with its `.mcp.json` available and trusted in the actual worktree. Azure MCP requires Node.js/npm/npx and an appropriate Azure identity; the Microsoft Learn server does not require Azure login. For live Azure inspection, configure a dedicated, least-privilege identity (start with resource-group Reader) and verify tenant and subscription before any query. See the [detailed configuration guide](agentic-harness/mcp/azure/README.md) for authentication, Windows spawning troubleshooting and configuration file examples. The `@latest` example is for initial testing; pin a reviewed version for repeatable use. Keep the read-only flag and approval controls enabled.
+
+**Native capability readiness:** start a new Azure Cloud Engineer session in Paseo, without Mother. Discover the native tools from Microsoft Learn MCP, call `microsoft_docs_search` and then `microsoft_docs_fetch`, and inspect the actual tool-call evidence. If native tools are missing, report BLOCKED; if the calls fail, report FAIL. Do not substitute PowerShell, curl, a custom MCP client or generic web search. CLI registration, endpoint reachability and citations alone are not proof that the tools are exposed in Paseo. After PASS, repeat with Mother to verify delegation. The [smoke-test prompt](agentic-harness/mcp/azure/README.md#3-smoke-tests-in-a-new-paseo-agent) is ready to copy.
+
 ```mermaid
 flowchart TD
  H[Human: scope] --> M[Mother]
@@ -218,4 +277,4 @@ Mother cannot grant cloud write authority. A plan or a green review is not appro
 > Assess a development deployment of BrewUp ERP on Azure. Delegate to Azure Cloud Engineer. Inspect the actual repository and use Microsoft Learn MCP to evaluate Container Apps, Service Bus, Key Vault, managed identities and Azure Monitor. Use Azure MCP only for explicitly confirmed read-only scope. Identify alternatives, existing IaC conventions, costs, failure scenarios, validation and rollback. Involve Software Architect and Quality Guardian, and other specialists when justified within the approved concurrency budget. Produce a proposal for human review; do not modify files or Azure resources.
 
 ## Limitations
-This is a portable Markdown design, not an executable Paseo plugin, native import package, or enforcement mechanism. Prompts cannot guarantee read-only behavior, isolation or independence. Provider capabilities, menus and skill discovery differ; validate them on your installation. No live Paseo integration tests or Azure operations have been run for this extension. Reference directories contain guidance rather than copyrighted books or papers. The residuality method needs validation against authoritative sources. Mermaid diagrams render in GitHub and compatible viewers.
+This is a portable Markdown design, not an executable Paseo plugin, native import package, or enforcement mechanism. Prompts cannot guarantee read-only behavior, isolation or independence. Provider capabilities, menus and skill discovery differ; validate them on your installation. User-reported Paseo experiments have exercised direct and delegated native Microsoft Learn calls and approvals, with intermittent failures. See the experiment register; full traces and effective prompts are not independently observable. No Azure deployment or live resource verification has been established by these experiments. Reference directories contain guidance rather than copyrighted books or papers. The residuality method needs validation against authoritative sources. Mermaid diagrams render in GitHub and compatible viewers.
