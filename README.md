@@ -1,280 +1,126 @@
-# Agentic Harness — Architectural Thinking Environment
+# Paseo Agentic Harness
 
-Version 1.3.0 (experimental candidate; 003B pending) · Paseo-oriented · Project-agnostic
+**An architectural thinking environment for agentic software engineering.**
 
-An environment for reasoning about software architecture before implementing it. Mother coordinates four reasoning specialists (Software Architect, DDD Expert, Residuality Theory Expert and Architecture Challenger), Developer, Quality Guardian and Azure Cloud Engineer. The human retains decision accountability.
+Version 1.3.0 · Experimental baseline · Assessment campaign concluded on 16 December 2026
 
-## Principles
+> Prompt the reasoning. Architect the constraints. Verify the behavior.
 
-**Mother is responsible for the process, not necessarily for the solution.** Agreement is not proof; meaningful disagreement is knowledge. Profiles define responsibilities, skills define repeatable methods, knowledge supplies references, governance establishes constraints and workflows coordinate execution. MCP servers provide capabilities, not authorization.
+This open-source harness organizes specialist AI agents around explicit responsibilities, shared engineering practices and evidence-based architectural decisions. It was designed for [Paseo](https://paseo.sh/) and explored using GitHub Copilot and [BrewUp ERP](https://github.com/BrewUp/BrewUpErp), a real domain-driven, event-driven software system.
 
-## v1.3.0 — Competency-driven orchestration (experimental candidate)
+The goal is not to maximize the number of agents or automate every decision. It is to make the reasoning process observable, open to challenge and accountable to a human decision-maker.
 
-The only active profile changed for the next controlled experiment is Mother. The new [Mother profile](agentic-harness/profiles/mother.md) is based on the actual installed prompt supplied by the experiment owner, not the shorter v1.2.0 repository definition. It adds a mandatory discovery gate for significant tasks, a technology-neutral competency match, a recorded strategy and an evidence-based reason for direct execution. Simple tasks may still be handled directly. Skills, MCP discovery and generic repository-search subagents do not substitute for agent-profile discovery. Specialist delegation is preferred where it adds material value, not required for every question.
+## Start here
+
+| Resource | Purpose |
+| --- | --- |
+| [Experimental report — English (PDF)](Paseo_Agentic_Harness_Final_Report_EN.pdf) | From Prompts to Staged Orchestration: the complete case study, including failures and limitations. |
+| [Report sperimentale — Italiano (PDF)](Paseo_Agentic_Harness_Final_Report_IT.pdf) | Italian edition of the same study. |
+| [Experiment register](agentic-harness/experiments/README.md) | Chronology, evidence, outcomes and unresolved questions. |
+| [Staged orchestration workflow](agentic-harness/workflows/staged-orchestration.md) | Reusable procedure for significant engineering decisions. |
+| [Technical guide](agentic-harness/README.md) | Profiles, skills, installation, MCP setup and other workflows. |
+
+## Why this harness exists
+
+A capable agent can produce a convincing answer without following the intended engineering process. An agent may call a tool without integrating its evidence; specialists may agree without testing their assumptions. Natural-language instructions are useful, but they are not deterministic architectural constraints.
+
+The harness separates **responsibilities** (profiles), **methods** (skills), **references** (knowledge), **capabilities** (MCP), **coordination** (workflows) and **authority** (governance and runtime permissions).
+
+Mother coordinates the process. Specialists contribute evidence and independent perspectives. The human owns the decision and the acceptance of residual risk.
+
+## Staged orchestration
+
+For significant architectural work, plan the orchestration before executing it. For simple tasks, direct execution remains a design option; its proportionality was not tested in this campaign.
 
 ```mermaid
 flowchart TD
- T[Task] --> G{{Significant task?}}
- G -->|No| D[Direct execution]
- G -->|Yes| C[Identify required competencies]
- C --> P[Discover actual profiles]
- P --> E[Evaluate competencies and choose strategy]
- E -->|Justified direct execution| D
- E -->|Specialist adds value| S[Delegate scoped work]
- E -->|Discovery unavailable| B[Report blocker or authorized fallback]
- D --> R[Result and evidence]
- S --> R
- B --> R
-```
-
-**Configuration does not imply capability readiness. Capabilities do not imply authority.** Workspace trust, provider configuration, actual native tool invocation, one-time approval, runtime reliability and observability are separate concerns. Persistent, authorized evidence artifacts support context recovery; a successful run does not establish reliability across sessions. A recorded launch prompt does not prove the provider's effective instructions.
-
-The [experiment register](agentic-harness/experiments/README.md) documents Experiments 001–003A, including failed and blocked runs, the original prompt snapshot and the planned 003B comparison. The new routing prompt is **not yet validated**. Keep the other profiles, provider/model, source revision, permissions and MCP configuration constant for 003B; do not run a discovery rehearsal in the same session before the original request. A named delegation alone does not establish specialist value.
-
-## Architecture
-
-```mermaid
-flowchart TD
- H[Human decision-maker] --> M[Mother — Orchestrator]
- M --> A[Software Architect]
- M --> DD[DDD Expert]
- M --> R[Residuality Theory Expert]
- M --> C[Architecture Challenger]
- M --> DE[Developer]
- M --> Q[Quality Guardian]
- M --> AZ[Azure Cloud Engineer]
- A --> S[Mother — Synthesis]
- DD --> S
- R --> S
+ H[Human objective] --> P[Mother: preflight and competency selection]
+ P --> G{Approve assessment plan?}
+ G -->|Revise| P
+ G -->|Approve| A[Software Architect]
+ G -->|Approve| C[Azure Cloud Engineer or other relevant specialist]
+ A --> S[Mother: attributed synthesis]
  C --> S
- DE --> S
- Q --> S
- AZ --> S
- S --> D[Human decision]
- G[Shared Harness: Constitution / Skills / Knowledge] -.-> M
- G -.-> A
- G -.-> R
- G -.-> C
- L[Microsoft Learn MCP] -.-> AZ
- Z[Azure MCP Server] -.-> AZ
+ S --> X[Independent Architecture Challenger]
+ X --> R[Design reconciliation]
+ R --> D{Human design acceptance}
+ D -->|Revise| R
+ D -->|Authorize implementation| I[Developer: isolated candidate]
+ I --> Q[Quality Guardian: independent verification]
+ Q --> V[Human acceptance or further work]
 ```
 
-| Profile | Focus | Output |
-|---|---|---|
-| [Mother](agentic-harness/profiles/mother.md) | Coordination | Integrated synthesis and open decisions |
-| [Architect](agentic-harness/profiles/software-architect.md) | Context and trade-offs | Architectural alternatives |
-| [Residuality Expert](agentic-harness/profiles/residuality-theory-expert.md) | Environment and uncertainty | Residues and candidate transformations |
-| [Challenger](agentic-harness/profiles/architecture-challenger.md) | Claims and assumptions | Counterexamples and falsification experiments |
-| [DDD Expert](agentic-harness/profiles/ddd-expert.md) | Domain knowledge | Context maps, invariants, acceptance scenarios |
-| [Developer](agentic-harness/profiles/developer.md) | Implementation | Candidate revision and test evidence |
-| [Quality Guardian](agentic-harness/profiles/quality-guardian.md) | Independent verification | Gate verdict and findings |
-| [Azure Cloud Engineer](agentic-harness/profiles/azure-cloud-engineer.md) | Azure infrastructure and operations | Official evidence, resource assessment, IaC plan and verified outcomes |
+The diagram illustrates the BrewUp assessment pattern, not a fixed specialist roster. The assessment stages were exercised; implementation and final candidate verification were not. The approval boundaries are procedural unless separately enforced by the execution environment.
 
-## Orchestration strategies
+## Specialist profiles
 
-### Direct execution
-```mermaid
-flowchart LR
- H[Human] --> M[Mother] --> R[Response]
-```
+| Profile | Responsibility |
+| --- | --- |
+| [Mother](agentic-harness/profiles/mother.md) | Competency selection, delegation, synthesis and coordination of decisions. |
+| [Software Architect](agentic-harness/profiles/software-architect.md) | Architectural alternatives, boundaries and trade-offs. |
+| [Architecture Challenger](agentic-harness/profiles/architecture-challenger.md) | Hidden assumptions, counterexamples and falsification tests. |
+| [DDD Expert](agentic-harness/profiles/ddd-expert.md) | Domain knowledge, invariants and Ubiquitous Language. |
+| [Residuality Theory Expert](agentic-harness/profiles/residuality-theory-expert.md) | Stressors, uncertainty and candidate architectural transformations. |
+| [Azure Cloud Engineer](agentic-harness/profiles/azure-cloud-engineer.md) | Cloud feasibility, infrastructure, security and operations. |
+| [Developer](agentic-harness/profiles/developer.md) | Implementation of approved specifications in an isolated candidate. |
+| [Quality Guardian](agentic-harness/profiles/quality-guardian.md) | Independent verification of the exact candidate against acceptance criteria. |
 
-### Sequential workflow (controlled implementation)
-```mermaid
-flowchart LR
- M[Mother] --> A[DDD Expert / Architect as needed] --> D[Developer] --> T[Quality Guardian] --> V[Human approval]
-```
-Developer implements authorized work; Quality Guardian independently verifies the exact candidate.
+These roles are reusable across projects. Azure expertise and MCP integrations are optional. A profile declares responsibilities; it does not automatically grant skills, credentials or runtime access.
 
-### Independent committee
-```mermaid
-flowchart TD
- M[Mother: shared baseline] --> A[Architect: alternatives]
- M --> R[Residuality: stressors and residues]
- M --> C[Challenger: claims and counterexamples]
- A --> S[Synthesis: evidence and disagreements]
- R --> S
- C --> S
- S --> H[Human decision]
-```
+## What the experiments established
 
-### Adversarial verification
-```mermaid
-flowchart LR
- A[Architect: hypothesis] --> C[Challenger: falsification attempt]
- C --> E[Evidence and limitations] --> M[Mother: synthesis] --> H[Human decision]
-```
+The original task was an Azure deployment proposal for BrewUp ERP's existing Chat, Knowledge ingestion and context-owned MCP services. The assessment campaign explored whether the harness could produce not only a technical answer, but a traceable, independently challenged design.
 
-### Project independence
-```mermaid
-flowchart TD
- M[Mother: project-agnostic orchestration] --> S[Reusable specialist profiles and skills]
- S --> B[BrewUp ERP]
- S --> N[Other software projects]
- B --> BG[Project Constitution / Specs / ADRs / Fitness functions]
- N --> NG[Project Constitution / Specs / ADRs / Fitness functions]
-```
+| Experiments | Result |
+| --- | --- |
+| 001–002D | Direct and delegated native Microsoft Learn MCP calls eventually succeeded. Earlier retrieval errors and an ACP termination remain unexplained. |
+| 003A–003B | Autonomous specialist discovery was omitted in both audited runs, despite a recorded Mandatory Discovery Gate in 003B. Effective prompt delivery was not fully observable. |
+| 004A | Explicit preflight discovered eight profiles and produced a justified competency-based plan. |
+| 004B | Two specialist assessments ran concurrently and produced distinct, attributed contributions. |
+| 004C | Independent review evaluated 15 architectural claims: 5 supported, 4 challenged, 5 unverified and 1 blocked. No runtime falsification tests were executed. |
+| 004D | The reconciliation artifact revised 8 decisions, accepted 3, deferred 2, rejected 1 and required evidence for 1. Author-role attribution remains unresolved; the ADR awaits human approval. |
+| 005A–005B | Permission diagnostics exposed differences between saved and live state and incomplete approval traceability. The owner confirmed manual approval in the successful 005B fetch. The intended isolation comparison was not established. |
 
-### Future expansion
-```mermaid
-flowchart TD
- M[Mother] --> R[Reasoning and exploration]
- M --> I[Implementation and infrastructure]
- M --> V[Verification and governance]
- R --> A[Architect / Residuality / Challenger / DDD Expert]
- I --> B[Developer / Azure Cloud Engineer]
- V --> T[Quality Guardian]
- B -.-> F[Future: specialist implementation profiles if justified]
- T -.-> U[Future: specialist verification profiles if justified]
-```
+A successful assessment is not a verified deployment. The exercised profiles demonstrated useful contributions within the tested scope; this does not establish universal reliability or validate all eight profiles. Developer implementation, final Quality Guardian verification, simple-task proportionality and live Azure deployment were not executed.
 
-## Repository structure
-- [profiles](agentic-harness/profiles/) — eight versioned profile definitions, each with When to use and System prompt.
-- [skills](agentic-harness/skills/) — fourteen procedure packages, with SKILL.md and YAML metadata.
-- [knowledge](agentic-harness/knowledge/README.md) — reference registers, not a populated knowledge corpus; includes [Azure references](agentic-harness/knowledge/azure/README.md).
-- [governance](agentic-harness/governance/) — proposed Constitution, rulebook and quality gates.
-- [workflows](agentic-harness/workflows/) — operational readiness, committee, challenge, feature development and Azure infrastructure.
-- [evaluations](agentic-harness/evaluations/) — repeatable profile acceptance criteria.
-- [mcp](agentic-harness/mcp/) — optional provider-native MCP configuration examples; see [Azure MCP setup](agentic-harness/mcp/azure/README.md).
+## Engineering principles
 
-- [experiments](agentic-harness/experiments/README.md) — reported evidence, negative results, baselines and next acceptance test.
+- A good answer is not evidence of good orchestration.
+- A recorded gate is not an enforced gate.
+- Delegation is not evidence of contribution.
+- A tool call is not evidence of knowledge integration.
+- Consensus is not architectural evidence.
+- Plan orchestration before orchestrating execution.
 
-## Setup in Paseo
-1. Clone or extract this repository into an accessible location. The harness root is the `agentic-harness/` directory. Keep it versioned.
-2. In your installed Paseo version, locate Agent profiles in host settings (see [official documentation](https://paseo.sh/docs)). Create the eight profiles manually (Azure Cloud Engineer is optional for non-Azure projects). Copy each profile's When to use and System prompt sections into the corresponding fields. Markdown headings are part of the prompt content, not import metadata. For v1.3.0, update Mother only; copy the full content after its System prompt heading without paraphrasing. Keep the other installed specialist profiles unchanged for the controlled trial.
-3. Select configured providers and models. Start with high reasoning where supported, interactive approvals for Mother, and actual read-only/sandboxed permissions for specialists. Different providers are an optional experiment, not a guarantee of independence.
-4. Enable necessary Paseo orchestration tools and install official Paseo skills if available in your version. Register the custom skills using each coding provider's supported skill discovery mechanism, or explicitly pass their accessible paths in prompts. No automatic import or discovery is assumed.
-5. For Azure projects, register Microsoft Learn MCP and optionally Azure MCP Server with the underlying provider; follow [Azure MCP setup](agentic-harness/mcp/azure/README.md). Start with read-only Azure MCP and a scoped Reader identity. Profile text does not register tools or isolate credentials. Do not overwrite existing provider configurations.
-6. Make the harness and relevant project governance accessible to all agents. A separate repository is not automatically visible from a project worktree. Pass the actual harness root path and verify access. Add authorized theoretical sources to the knowledge register.
-7. Run [operational readiness](agentic-harness/workflows/operational-readiness.md), then the [architectural committee](agentic-harness/workflows/architectural-committee.md). Use the evaluation sheets to record results. For Azure projects, run the documentation-only smoke test before any scoped live access.
+Use independent review to expose assumptions, not merely to obtain agreement. Treat proposed fitness functions as specifications until implemented and verified. Preserve evidence, uncertainty and disagreements; do not allow workflow completion to imply correctness.
 
-## Example: BrewUp ERP
+## Getting started
 
-[BrewUp ERP](https://github.com/BrewUp/BrewUpErp) is the open-source reference project for experimenting with this harness.
+1. Clone this repository and make `agentic-harness/` accessible to the agents in your project workspace.
+2. Follow the [technical guide](agentic-harness/README.md) to create profiles in Paseo and register the applicable skills. This repository is a portable Markdown harness, not an automatically installed plugin.
+3. Run the [operational readiness workflow](agentic-harness/workflows/operational-readiness.md). Verify real capabilities, workspace isolation and effective permissions, rather than relying on saved settings.
+4. For Azure work, follow the [Microsoft MCP setup and smoke tests](agentic-harness/mcp/azure/README.md). Start with documentation-only access and scoped read-only identities where needed.
+5. Use the [staged orchestration workflow](agentic-harness/workflows/staged-orchestration.md) for a bounded, significant task. Approve the plan and scope each subsequent stage explicitly. Start with read-only assessment.
 
-### Architectural question
+## Repository map
 
-Under what conditions should a brewery ERP evolve from a modular monolith toward independently deployed services, while preserving domain boundaries, business invariants and reliable event-driven communication?
+- [Profiles](agentic-harness/profiles/) — versioned role and system-prompt definitions.
+- [Skills](agentic-harness/skills/) — repeatable engineering methods, including Muflone-specific guidance.
+- [Knowledge](agentic-harness/knowledge/README.md) — reference registers and guidance.
+- [Governance](agentic-harness/governance/) — constitution, rulebook and quality gates.
+- [Workflows](agentic-harness/workflows/) — reusable interaction procedures.
+- [Evaluations](agentic-harness/evaluations/) — profile acceptance criteria.
+- [MCP configurations](agentic-harness/mcp/) — provider-native configuration examples.
+- [Experiments](agentic-harness/experiments/README.md) — historical baselines and observed results.
 
-Use the checked-out repository and its actual documentation as the baseline. Verify the current implementation rather than assuming that a proposed architectural pattern is already in place.
+## Scope and limitations
 
-| Agent | Investigation |
-|---|---|
-| Software Architect | Evaluate bounded contexts, module ownership, consistency boundaries, deployment alternatives and the operational trade-offs of service extraction. |
-| Residuality Theory Expert | Explore stressors such as supplier disruption, sudden demand changes, brewery acquisitions and unavailable external systems; investigate resulting residues and candidate architectural transformations. |
-| Architecture Challenger | Challenge claims about independent deployment, reduced coupling and event-driven autonomy; identify counterexamples and propose measurable falsification experiments. |
-| Mother | Coordinate independent investigations, synthesize evidence and disagreements, and present recommendations for human evaluation. |
+The harness is project-agnostic and Paseo-oriented; the recorded campaign used GitHub Copilot through Paseo. Provider independence, exact effective prompt fidelity, continuous permission integrity and runtime enforcement remain unverified. Shared workspaces do not prove filesystem isolation, and model instructions cannot grant or restrict external authority by themselves.
 
-```mermaid
-flowchart TD
- B[BrewUp ERP repository] --> M[Mother: shared baseline]
- M --> A[Architect: modularity and trade-offs]
- M --> R[Residuality Expert: stressors and residues]
- M --> C[Challenger: claims and counterexamples]
- A --> S[Mother: evidence and synthesis]
- R --> S
- C --> S
- S --> H[Human decision]
-```
+Use actual sandboxing, least-privilege credentials, explicit human authorization and independent checks for consequential operations. Do not equate approval of an architectural proposal with permission to implement or deploy it. The reports reconstruct owner-supplied evidence; they do not constitute independent certification of the provider, runtime, application or Azure environment.
 
-### Try it in Paseo
+## About and license
 
-Open the BrewUp ERP workspace, select Mother and submit:
+Created by [Alberto Acerbis](https://github.com/Ace68). The reference application is [BrewUp ERP](https://github.com/BrewUp/BrewUpErp). Feedback, reproducible counterexamples and improvements to the method are welcome.
 
-> Organize an independent architectural committee to evaluate the conditions under which BrewUp ERP should retain its modular monolith or extract independently deployed services. Use the actual repository as evidence. Delegate to Software Architect, Residuality Theory Expert and Architecture Challenger. Keep their initial analyses independent. Distinguish facts, assumptions and hypotheses, preserve disagreements, and propose validation experiments. Do not modify the repository. Present the synthesis for human evaluation.
-
-This is a proposed experiment, not a completed repository analysis or a claim about its current implementation.
-
-## Controlled implementation and Muflone
-
-```mermaid
-flowchart TD
- H[Human scope and approval] --> M[Mother]
- M --> DDD[DDD Expert: rules and scenarios]
- M --> A[Architect: boundaries if needed]
- DDD --> S[Accepted specification]
- A --> S
- S --> D[Developer: isolated candidate]
- D --> Q[Quality Guardian: independent checks]
- Q -->|FAIL or BLOCKED| M
- Q -->|PASS| V[Mother: evidence synthesis]
- V --> H
- K[Muflone skill: only when applicable] -.-> D
- K -.-> Q
- K -.-> DDD
-```
-
-Profiles: [DDD Expert](agentic-harness/profiles/ddd-expert.md), [Developer](agentic-harness/profiles/developer.md), [Quality Guardian](agentic-harness/profiles/quality-guardian.md). See [feature development](agentic-harness/workflows/feature-development.md) and [Muflone skill](agentic-harness/skills/muflone/SKILL.md), covering the 18 library repositories discovered through GitHub plus workshop references. The skill is optional and project-independent; exact installed versions govern API selection. The register is README-level evidence, not exhaustive source audit or compilation.
-
-### BrewUp ERP implementation trial
-After operational readiness, ask Mother to identify one existing bounded-context behavior, establish the baseline and acceptance scenarios with DDD Expert, verify actual Muflone dependencies, and propose a small change for human approval. Only then authorize Developer to implement it in a worktree and Quality Guardian to verify the exact candidate. No automatic merge. See the feature-development workflow.
-
-## Azure infrastructure and MCP
-
-The [Azure Cloud Engineer](agentic-harness/profiles/azure-cloud-engineer.md) translates architectural decisions into secure, reliable, cost-aware Azure infrastructure. It does not own domain boundaries or replace Software Architect. Azure integration is optional; the harness remains project-agnostic.
-
-| MCP server | Responsibility | Default access |
-|---|---|---|
-| [Microsoft Learn MCP](https://learn.microsoft.com/it-it/training/support/mcp-get-started) | Official documentation, examples, current service capabilities | Public documentation; no Azure credentials |
-| [Azure MCP Server](https://learn.microsoft.com/en-us/azure/developer/azure-mcp-server/overview) | Supported live resource inspection and operations | Read-only, explicitly scoped identity |
-
-See the [provider configuration and smoke tests](agentic-harness/mcp/azure/README.md), including [Claude Code JSON](agentic-harness/mcp/azure/mcp.claude.readonly.json) and [Codex TOML](agentic-harness/mcp/azure/mcp.codex.readonly.toml) examples. Merge configurations into the actual provider settings on the Paseo host. Pin reviewed package versions before sustained use. Never commit credentials.
-
-### Register Microsoft MCP servers (quick start)
-
-Run these commands **on the Paseo daemon host**, under the OS account and provider configuration used by Azure Cloud Engineer. Choose one provider; inspect existing registrations first and do not add duplicates. Microsoft Learn MCP is a public HTTP documentation server; Azure MCP Server is a local stdio server for Azure operations. The latter is optional for documentation-only tasks.
-
-**GitHub Copilot CLI** (user scope recommended for Microsoft Learn):
-
-```powershell
-copilot
-```
-
-In the interactive session use `/mcp add` to register `microsoft-learn` (HTTP, `https://learn.microsoft.com/api/mcp`). Alternatively merge the [Learn-only JSON example](agentic-harness/mcp/azure/mcp.copilot.learn.json) into `~/.copilot/mcp-config.json`. For optional live Azure inspection, see the [read-only Azure configuration](agentic-harness/mcp/azure/mcp.copilot.readonly.json); use a scoped identity and an isolated configuration where appropriate. From the actual Paseo worktree verify `copilot mcp list` and `copilot mcp get microsoft-learn`, then start a fresh agent. For project registration, use `.mcp.json` or `.github/mcp.json` and verify folder trust; do not duplicate definitions or enable Allow All. The [detailed setup](agentic-harness/mcp/azure/README.md) includes troubleshooting and native readiness tests.
-
-**Codex** (user configuration):
-
-```powershell
-codex mcp list
-codex mcp add microsoft-learn --url https://learn.microsoft.com/api/mcp
-codex mcp add azure-mcp -- npx -y @azure/mcp@latest server start --read-only
-codex mcp list
-```
-
-**Claude Code** (user scope, convenient across workspaces on the same host):
-
-```powershell
-claude mcp list
-claude mcp add --scope user --transport http microsoft-learn https://learn.microsoft.com/api/mcp
-claude mcp add --scope user --transport stdio azure-mcp -- npx -y @azure/mcp@latest server start --read-only
-claude mcp list
-```
-
-For Claude project scope, use `--scope project` from the target project instead, with its `.mcp.json` available and trusted in the actual worktree. Azure MCP requires Node.js/npm/npx and an appropriate Azure identity; the Microsoft Learn server does not require Azure login. For live Azure inspection, configure a dedicated, least-privilege identity (start with resource-group Reader) and verify tenant and subscription before any query. See the [detailed configuration guide](agentic-harness/mcp/azure/README.md) for authentication, Windows spawning troubleshooting and configuration file examples. The `@latest` example is for initial testing; pin a reviewed version for repeatable use. Keep the read-only flag and approval controls enabled.
-
-**Native capability readiness:** start a new Azure Cloud Engineer session in Paseo, without Mother. Discover the native tools from Microsoft Learn MCP, call `microsoft_docs_search` and then `microsoft_docs_fetch`, and inspect the actual tool-call evidence. If native tools are missing, report BLOCKED; if the calls fail, report FAIL. Do not substitute PowerShell, curl, a custom MCP client or generic web search. CLI registration, endpoint reachability and citations alone are not proof that the tools are exposed in Paseo. After PASS, repeat with Mother to verify delegation. The [smoke-test prompt](agentic-harness/mcp/azure/README.md#3-smoke-tests-in-a-new-paseo-agent) is ready to copy.
-
-```mermaid
-flowchart TD
- H[Human: scope] --> M[Mother]
- M --> E[Azure Cloud Engineer: ASSESS]
- L[Microsoft Learn MCP] -.-> E
- Z[Read-only Azure MCP] -.-> E
- E --> P[PLAN: IaC, costs, risks, rollback]
- P --> Q[Quality Guardian: independent review]
- Q -->|FAIL or BLOCKED| M
- Q -->|PASS| G{Explicit human approval?}
- G -->|No| M
- G -->|Yes| A[APPLY: isolated scoped write execution]
- A --> V[VERIFY: independent read-only checks]
- V --> S[Mother: synthesis]
- S --> H
-```
-
-Mother cannot grant cloud write authority. A plan or a green review is not approval to apply it. Human approval must cover the exact target, operations, impact and costs; use least-privilege RBAC, provider permission controls and isolated write credentials. The read-only MCP flag does not restrict unrelated tools. No automatic deployment or merge. See [Azure infrastructure workflow](agentic-harness/workflows/azure-infrastructure.md), [quality gates](agentic-harness/governance/quality-gates.md) and [evaluation criteria](agentic-harness/evaluations/azure-cloud-engineer-evaluation.md).
-
-### BrewUp ERP Azure trial
-
-> Assess a development deployment of BrewUp ERP on Azure. Delegate to Azure Cloud Engineer. Inspect the actual repository and use Microsoft Learn MCP to evaluate Container Apps, Service Bus, Key Vault, managed identities and Azure Monitor. Use Azure MCP only for explicitly confirmed read-only scope. Identify alternatives, existing IaC conventions, costs, failure scenarios, validation and rollback. Involve Software Architect and Quality Guardian, and other specialists when justified within the approved concurrency budget. Produce a proposal for human review; do not modify files or Azure resources.
-
-## Limitations
-This is a portable Markdown design, not an executable Paseo plugin, native import package, or enforcement mechanism. Prompts cannot guarantee read-only behavior, isolation or independence. Provider capabilities, menus and skill discovery differ; validate them on your installation. User-reported Paseo experiments have exercised direct and delegated native Microsoft Learn calls and approvals, with intermittent failures. See the experiment register; full traces and effective prompts are not independently observable. No Azure deployment or live resource verification has been established by these experiments. Reference directories contain guidance rather than copyrighted books or papers. The residuality method needs validation against authoritative sources. Mermaid diagrams render in GitHub and compatible viewers.
+See [LICENSE](LICENSE).
