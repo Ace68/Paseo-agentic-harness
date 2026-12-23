@@ -43,6 +43,8 @@ flowchart TD
  M --> DE[Developer]
  M --> Q[Quality Guardian]
  M --> AZ[Azure Cloud Engineer]
+ M --> ES[EventStorming Expert]
+ M --> CP[Container Platform Engineer]
  A --> S[Mother — Synthesis]
  DD --> S
  R --> S
@@ -50,6 +52,8 @@ flowchart TD
  DE --> S
  Q --> S
  AZ --> S
+ ES --> S
+ CP --> S
  S --> D[Human decision]
  G[Shared Harness: Constitution / Skills / Knowledge] -.-> M
  G -.-> A
@@ -69,6 +73,8 @@ flowchart TD
 | [Developer](profiles/developer.md) | Implementation | Candidate revision and test evidence |
 | [Quality Guardian](profiles/quality-guardian.md) | Independent verification | Gate verdict and findings |
 | [Azure Cloud Engineer](profiles/azure-cloud-engineer.md) | Azure infrastructure and operations | Official evidence, resource assessment, IaC plan and verified outcomes |
+| [EventStorming Expert](profiles/eventstorming-expert.md) | Collaborative domain discovery | Provisional narratives, hotspots and evidence-linked handoff |
+| [Container Platform Engineer](profiles/container-platform-engineer.md) | Container delivery and operations, independent of provider | Deployment topology, artifact plan, recovery and verification evidence |
 
 ## Orchestration strategies
 
@@ -120,19 +126,19 @@ flowchart TD
  M[Mother] --> R[Reasoning and exploration]
  M --> I[Implementation and infrastructure]
  M --> V[Verification and governance]
- R --> A[Architect / Residuality / Challenger / DDD Expert]
- I --> B[Developer / Azure Cloud Engineer]
+ R --> A[Architect / Residuality / Challenger / DDD Expert / EventStorming Expert]
+ I --> B[Developer / Azure Cloud Engineer / Container Platform Engineer]
  V --> T[Quality Guardian]
  B -.-> F[Future: specialist implementation profiles if justified]
  T -.-> U[Future: specialist verification profiles if justified]
 ```
 
 ## Repository structure
-- [profiles](profiles/) — eight versioned profile definitions, each with When to use and System prompt.
-- [skills](skills/) — fourteen procedure packages, with SKILL.md and YAML metadata.
-- [knowledge](knowledge/README.md) — reference registers, not a populated knowledge corpus; includes [Azure references](knowledge/azure/README.md).
+- [profiles](profiles/) — ten versioned profile definitions (eight original plus two draft extensions), each with When to use and System prompt.
+- [skills](skills/) — sixteen procedure packages, with SKILL.md and YAML metadata.
+- [knowledge](knowledge/README.md) — reference registers, not a populated knowledge corpus; includes [Azure references](knowledge/azure/README.md), [EventStorming references](knowledge/eventstorming/README.md) and [container platform references](knowledge/container-platform/README.md).
 - [governance](governance/) — proposed Constitution, rulebook and quality gates.
-- [workflows](workflows/) — operational readiness, committee, challenge, feature development and Azure infrastructure.
+- [workflows](workflows/) — operational readiness, committee, challenge, feature development, Azure infrastructure, EventStorming discovery and container infrastructure.
 - [evaluations](evaluations/) — repeatable profile acceptance criteria.
 - [mcp](mcp/) — optional provider-native MCP configuration examples; see [Azure MCP setup](mcp/azure/README.md).
 
@@ -140,7 +146,7 @@ flowchart TD
 
 ## Setup in Paseo
 1. Clone or extract this repository into an accessible location. The harness root is the `agentic-harness/` directory. Keep it versioned.
-2. In your installed Paseo version, locate Agent profiles in host settings (see [official documentation](https://paseo.sh/docs)). Create the eight profiles manually (Azure Cloud Engineer is optional for non-Azure projects). Copy each profile's When to use and System prompt sections into the corresponding fields. Markdown headings are part of the prompt content, not import metadata. For v1.3.0, update Mother only; copy the full content after its System prompt heading without paraphrasing. Keep the other installed specialist profiles unchanged for the controlled trial.
+2. In your installed Paseo version, locate Agent profiles in host settings (see [official documentation](https://paseo.sh/docs)). Create applicable profiles manually (ten available; Azure Cloud Engineer is optional for non-Azure projects). The new EventStorming Expert and Container Platform Engineer are draft extension candidates. Copy each profile's When to use and System prompt sections into the corresponding fields. Markdown headings are part of the prompt content, not import metadata. For v1.3.0, update Mother only; copy the full content after its System prompt heading without paraphrasing. Keep the original installed specialist profiles and Mother unchanged for historical controlled trials; evaluate the extensions in separate new sessions.
 3. Select configured providers and models. Start with high reasoning where supported, interactive approvals for Mother, and actual read-only/sandboxed permissions for specialists. Different providers are an optional experiment, not a guarantee of independence.
 4. Enable necessary Paseo orchestration tools and install official Paseo skills if available in your version. Register the custom skills using each coding provider's supported skill discovery mechanism, or explicitly pass their accessible paths in prompts. No automatic import or discovery is assumed.
 5. For Azure projects, register Microsoft Learn MCP and optionally Azure MCP Server with the underlying provider; follow [Azure MCP setup](mcp/azure/README.md). Start with read-only Azure MCP and a scoped Reader identity. Profile text does not register tools or isolate credentials. Do not overwrite existing provider configurations.
@@ -275,6 +281,15 @@ Mother cannot grant cloud write authority. A plan or a green review is not appro
 ### BrewUp ERP Azure trial
 
 > Assess a development deployment of BrewUp ERP on Azure. Delegate to Azure Cloud Engineer. Inspect the actual repository and use Microsoft Learn MCP to evaluate Container Apps, Service Bus, Key Vault, managed identities and Azure Monitor. Use Azure MCP only for explicitly confirmed read-only scope. Identify alternatives, existing IaC conventions, costs, failure scenarios, validation and rollback. Involve Software Architect and Quality Guardian, and other specialists when justified within the approved concurrency budget. Produce a proposal for human review; do not modify files or Azure resources.
+
+## EventStorming and provider-neutral container delivery (draft extensions)
+
+Two optional specialist profiles extend the existing competency model without changing Mother's system prompt or the original eight profiles. Native profile discovery must distinguish installed profiles from definitions merely available in this repository. Historical evaluation results are unchanged.
+
+- [EventStorming Expert](profiles/eventstorming-expert.md) facilitates Big Picture, Process Modeling or Design-Level discovery; it does not replace stakeholders or DDD Expert. Use the [skill](skills/eventstorming/SKILL.md), [knowledge register](knowledge/eventstorming/README.md), [workflow](workflows/eventstorming-discovery.md) and [evaluation](evaluations/eventstorming-expert-evaluation.md). Keep licensed references accessible outside the public repository. Where no humans participate, report preparation or hypothetical modeling.
+- [Container Platform Engineer](profiles/container-platform-engineer.md) assesses OCI container delivery using the actual runtime/orchestrator and workload constraints. Use the [skill](skills/container-platform-engineering/SKILL.md), [knowledge register](knowledge/container-platform/README.md), [workflow](workflows/container-infrastructure.md) and [evaluation](evaluations/container-platform-engineer-evaluation.md). It is not a replacement for Azure-specific expertise. No new MCP is required; confirm actual capabilities and isolate privileges before live inspection.
+
+First test each profile in a new direct session, then in separate Mother-mediated tasks. Run the proposed BrewUp and NuMes pilots read-only; capture actual profile discovery, delegation, tool calls, output quality, cost/latency and limitations. Do not equate profile installation or a clean plan with validated runtime behavior. Record results in a new experiment rather than retroactively changing the Azure campaign.
 
 ## Limitations
 This is a portable Markdown design, not an executable Paseo plugin, native import package, or enforcement mechanism. Prompts cannot guarantee read-only behavior, isolation or independence. Provider capabilities, menus and skill discovery differ; validate them on your installation. User-reported Paseo experiments have exercised direct and delegated native Microsoft Learn calls and approvals, with intermittent failures. See the experiment register; full traces and effective prompts are not independently observable. No Azure deployment or live resource verification has been established by these experiments. Reference directories contain guidance rather than copyrighted books or papers. The residuality method needs validation against authoritative sources. Mermaid diagrams render in GitHub and compatible viewers.

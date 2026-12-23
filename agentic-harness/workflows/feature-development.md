@@ -1,7 +1,7 @@
 # Controlled feature development
 
 1. Mother discovers profiles, project constraints, baseline and authorized scope. Read-only until implementation authorized.
-2. DDD Expert clarifies business rules and acceptance scenarios when needed; Architect assesses boundary/contract implications when material. Escalate unresolved decisions to human. Committee is optional, not mandatory for routine changes.
+2. If knowledge is fragmented or a workshop artifact requires review, optionally involve EventStorming Expert for scoped discovery before DDD Expert; see [EventStorming discovery](eventstorming-discovery.md). DDD Expert clarifies business rules and acceptance scenarios when needed; Architect assesses boundary/contract implications when material. Escalate unresolved decisions to human. Committee is optional, not mandatory for routine changes.
 3. Mother hands accepted specification, relevant skills and bounded write scope to Developer in isolated worktree. Muflone skill activates only where relevant.
 4. Developer implements and reports exact candidate, diff and actual tests.
 5. Quality Guardian independently verifies that candidate, runs authorized tests and returns gate matrix and PASS/FAIL/BLOCKED. Missing mandatory evidence blocks acceptance.

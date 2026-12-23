@@ -31,3 +31,24 @@ An unavailable mandatory check is BLOCKED. Waivers require explicit human author
 | Verification | Actual resulting state and acceptance checks independently verified; Quality Guardian reports PASS |
 
 Apply gates only to relevant phases; PLAN acceptance is not approval to APPLY. Mandatory unavailable evidence is BLOCKED. No waiver of RBAC, approval or secret-handling constraints. See [Azure infrastructure workflow](../workflows/azure-infrastructure.md).
+
+
+## EventStorming discovery gates
+| Gate | Pass condition |
+|---|---|
+| Participation and scope | Actual purpose, format, material perspectives, source access and participation status identified |
+| Epistemic integrity | Original evidence, assumptions, alternate narratives and provisional artifacts clearly identified; no fabricated stakeholder consensus |
+| Hotspots and handoff | Unresolved questions and candidate model clues traceable to evidence; human validation required for accepted rules |
+
+Preparation or review may pass when accurately labeled; missing human confirmation blocks acceptance of unvalidated business meaning, not preparation itself. See [EventStorming discovery workflow](../workflows/eventstorming-discovery.md).
+
+## Container infrastructure gates
+| Gate | Pass condition |
+|---|---|
+| Scope and authority | Explicit target, actual identity, tool capabilities and effective restrictions confirmed before live access |
+| Evidence | Official version-relevant references and sanitized repository/runtime observations recorded; no secret exposure |
+| Plan | Alternatives, exact artifacts, operational cost, security, persistence, validation and rollback/data-recovery approach reviewed |
+| Apply authorization | Explicit human approval of exact plan, target and impact; isolated/scoped execution verified |
+| Verification | Actual deployed revision and acceptance checks independently verified; Quality Guardian records PASS |
+
+Assess only applicable phases. PLAN acceptance does not authorize APPLY. Missing mandatory evidence is BLOCKED; prompt compliance is not a substitute for runtime permissions. See [container infrastructure workflow](../workflows/container-infrastructure.md).

@@ -62,10 +62,12 @@ The diagram illustrates the BrewUp assessment pattern, not a fixed specialist ro
 | [DDD Expert](agentic-harness/profiles/ddd-expert.md) | Domain knowledge, invariants and Ubiquitous Language. |
 | [Residuality Theory Expert](agentic-harness/profiles/residuality-theory-expert.md) | Stressors, uncertainty and candidate architectural transformations. |
 | [Azure Cloud Engineer](agentic-harness/profiles/azure-cloud-engineer.md) | Cloud feasibility, infrastructure, security and operations. |
+| [EventStorming Expert](agentic-harness/profiles/eventstorming-expert.md) | Facilitation, collaborative learning, hotspots and evidence-backed model discovery (draft). |
+| [Container Platform Engineer](agentic-harness/profiles/container-platform-engineer.md) | Provider-neutral container delivery, orchestration, security and operations (draft). |
 | [Developer](agentic-harness/profiles/developer.md) | Implementation of approved specifications in an isolated candidate. |
 | [Quality Guardian](agentic-harness/profiles/quality-guardian.md) | Independent verification of the exact candidate against acceptance criteria. |
 
-These roles are reusable across projects. Azure expertise and MCP integrations are optional. A profile declares responsibilities; it does not automatically grant skills, credentials or runtime access.
+These roles are reusable across projects. Azure expertise and MCP integrations are optional. The two new profiles are extension candidates, not part of the concluded experimental baseline. See the [EventStorming discovery workflow](agentic-harness/workflows/eventstorming-discovery.md) and [container infrastructure workflow](agentic-harness/workflows/container-infrastructure.md). A profile declares responsibilities; it does not automatically grant skills, credentials or runtime access.
 
 ## What the experiments established
 
